@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools >= 68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specialweek"
+version = "0.1.0"
+description = "Declarative async pipelines with fan-out, fan-in, and built-in provenance"
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Sarahhhh", email = "sarahhhhfoster@gmail.com" },
+]
+keywords = [
+    "async", "asyncio", "pipeline", "dag", "http",
+    "fan-out", "fan-in", "concurrency", "workflow",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Framework :: AsyncIO",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Typing :: Typed",
+]
+dependencies = [
+    "aiohttp >= 3.8.0, < 4",
+]
+
+[project.optional-dependencies]
+# Enables JSONPath strings in HTTP(extract="$.some.path")
+jsonpath = [
+    "jsonpath-ng >= 1.5.0, < 2",
+]
+dev = [
+    "pytest >= 7",
+    "pytest-asyncio >= 0.21",
+    "aioresponses >= 0.7",
+]
+
+[project.urls]
+"Homepage"      = "https://github.com/SarahhhhFoster/specialweek"
+"Documentation" = "https://github.com/SarahhhhFoster/specialweek/tree/main/docs"
+"Source"        = "https://github.com/SarahhhhFoster/specialweek"
+"Bug Tracker"   = "https://github.com/SarahhhhFoster/specialweek/issues"
+"Changelog"     = "https://github.com/SarahhhhFoster/specialweek/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
